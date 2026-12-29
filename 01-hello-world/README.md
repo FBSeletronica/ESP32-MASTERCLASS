@@ -1,11 +1,11 @@
 ## Hello World
 
-**Board:** Franzininho WiFi (ESP32-S2) or any board with an ESP32  
+**Board:** ESP32 DevKit or any board with a chip of the ESP32 family  
 **ESP-IDF:** builds with 6.1 and 5.5
 
 ### How to use
 
-1. If your board is not an ESP32-S2, select the chip, for example `idf.py set-target esp32`.
+1. If your chip is not the original ESP32, select it, for example `idf.py set-target esp32s3`.
 2. Run `idf.py build flash monitor`.
 
 Using another board? See [Using Another Board](../README.md#using-another-board).

@@ -10,7 +10,7 @@ https://cursos.embarcados.com.br/cursos/crie-o-seu-primeiro-projeto-com-esp-idf/
 | Folder | What it does |
 | ------ | ------------ |
 | [01-hello-world](01-hello-world) | Prints a message on the console |
-| [02-blink-led](02-blink-led) | Blinks two LEDs |
+| [02-blink-led](02-blink-led) | Blinks an LED |
 | [03-led-web-page](03-led-web-page) | Creates a Wi-Fi network and a web page to control an LED from the phone |
 
 ## How to Use
@@ -30,11 +30,17 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ## Using Another Board
 
-The examples are ready for the Franzininho WiFi (ESP32-S2). To use another board:
+The examples are ready for boards with the original ESP32, such as the ESP32 DevKit. To use another chip of the family, such as the ESP32-S2 of the Franzininho WiFi:
 
-1. **Select the chip** before changing anything else, for example `idf.py set-target esp32s3`. In VS Code, use *ESP-IDF: Set Espressif Device Target*.
+1. **Select the chip** before changing anything else, for example `idf.py set-target esp32s2`. In VS Code, use *ESP-IDF: Set Espressif Device Target*.
 2. **Check the LED pin.** GPIO numbers are different on each board.
 3. **Check the flash size.** The examples use 4 MB. If your board is different, change it in *Serial flasher config > Flash size*, in `idf.py menuconfig`.
+
+## The Board Does Not Show Up?
+
+- Use a USB data cable. Some cables only charge.
+- Most ESP32 boards have a USB-to-serial converter, usually a CP210x or a CH340. If no port appears on Windows, install the driver of the converter of your board.
+- If flashing stops at `Connecting...`, hold the BOOT button until it starts.
 
 ## Next Steps
 
