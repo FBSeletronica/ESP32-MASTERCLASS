@@ -1,6 +1,6 @@
 /******************************************************************************
 * BLINK LED
-* This example blinks two LEDs, one at a time
+* This example blinks an LED
 * This code is part of the free course "Masterclass ESP32" by Fábio Souza
 * The course is available on https://cursos.embarcados.com.br
 *
@@ -23,28 +23,22 @@
 // ESP32 Libraries
 #include "driver/gpio.h"
 
-//pin definitions
-#define LED_PIN_1 21        //define LED_PIN_1 as GPIO21
-#define LED_PIN_2 33        //define LED_PIN_2 as GPIO33
+//pin definition: many ESP32 boards have an LED on GPIO2
+#define LED_PIN 2
 
 void app_main(void)
 {
-    //configure the pins as output
-    gpio_reset_pin(LED_PIN_1);                          //reset GPIO to default state
-    gpio_set_direction(LED_PIN_1, GPIO_MODE_OUTPUT);    //set LED_PIN_1 as output
-
-    gpio_reset_pin(LED_PIN_2);                         //reset GPIO to default state
-    gpio_set_direction(LED_PIN_2, GPIO_MODE_OUTPUT);    //set LED_PIN_2 as output
+    //configure the pin as output
+    gpio_reset_pin(LED_PIN);                          //reset GPIO to default state
+    gpio_set_direction(LED_PIN, GPIO_MODE_OUTPUT);    //set LED_PIN as output
 
     while(1) //infinite loop
     {
-        gpio_set_level(LED_PIN_1, 1);                   //turn LED_PIN_1 on
-        gpio_set_level(LED_PIN_2, 0);                   //turn LED_PIN_2 off
-        printf("LED ON\n");                             //print message on console
-        vTaskDelay(1000 / portTICK_PERIOD_MS);          //delay 1 second
-        gpio_set_level(LED_PIN_1, 0);                   //turn LED_PIN_1 off
-        gpio_set_level(LED_PIN_2, 1);                   //turn LED_PIN_2 on    
-        printf("LED OFF\n");                            //print message on console
-        vTaskDelay(1000 / portTICK_PERIOD_MS);          //delay 1 second
+        gpio_set_level(LED_PIN, 1);                   //turn the LED on
+        printf("LED ON\n");                           //print message on console
+        vTaskDelay(1000 / portTICK_PERIOD_MS);        //delay 1 second
+        gpio_set_level(LED_PIN, 0);                   //turn the LED off
+        printf("LED OFF\n");                          //print message on console
+        vTaskDelay(1000 / portTICK_PERIOD_MS);        //delay 1 second
     }
 }

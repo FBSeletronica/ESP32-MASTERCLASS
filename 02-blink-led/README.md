@@ -1,21 +1,21 @@
 ## Blink LED
 
-**Board:** Franzininho WiFi LAB01 (ESP32-S2) or any board with an ESP32  
+**Board:** ESP32 DevKit or any board with a chip of the ESP32 family  
 **ESP-IDF:** builds with 6.1 and 5.5
 
 ### How to use
 
-1. If your board is not an ESP32-S2, select the chip, for example `idf.py set-target esp32`.
-2. Check the pins in `main/main.c`: `LED_PIN_1` (GPIO21) and `LED_PIN_2` (GPIO33). On another board, change both before flashing. The ESP32-C3 and the ESP32-C6, for example, have no GPIO33.
+1. If your chip is not the original ESP32, select it, for example `idf.py set-target esp32s3`.
+2. Check `LED_PIN` in `main/main.c`. Many ESP32 boards have an LED on GPIO2. On the Franzininho WiFi, use GPIO21.
 3. Run `idf.py build flash monitor`.
 
-If your board has no LED on these pins, connect one to each pin, in series with a 330 Ω resistor, to GND. The addressable RGB LED (WS2812) of some boards does not work with this example.
+If your board has no LED on that pin, connect one in series with a 330 Ω resistor, between the pin and GND. The addressable RGB LED (WS2812) of some boards does not work with this example.
 
 Using another board? See [Using Another Board](../README.md#using-another-board).
 
 ### About
 
-The two LEDs blink, one at a time, and the state is printed on the console.
+The LED turns on and off every second, and the state is printed on the console.
 
 This code is part of the free course "Masterclass ESP32" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/crie-o-seu-primeiro-projeto-com-esp-idf/
