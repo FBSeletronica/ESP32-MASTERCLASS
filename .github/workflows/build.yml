@@ -1,0 +1,35 @@
+name: Build examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        idf: ["v6.1", "release-v5.5"]
+        target: [esp32, esp32s2, esp32s3, esp32c3, esp32c6]
+    name: ${{ matrix.target }} (${{ matrix.idf }})
+    container: espressif/idf:${{ matrix.idf }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          . "$IDF_PATH/export.sh"
+          for example in 0*/; do
+            echo "::group::$example"
+            (cd "$example" && idf.py set-target "$TARGET" build)
+            echo "::endgroup::"
+          done
